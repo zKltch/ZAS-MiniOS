@@ -162,7 +162,7 @@ extern %2
 ;callee-saved push rbx rbp r12 r13 r14 r15
 
 ; stub name and their handler
-STUB isr_stub, isr_handler      ; stub name, C handler
+; STUB isr_stub, isr_handler      ; stub name, C handler
 STUB keyboard_stub, keyboard_handler      ;
 
 global spurious_stub

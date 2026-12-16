@@ -16,10 +16,10 @@ extern char rodata_end[];
 extern char text_start[];
 extern char bss_end[];
 
-void isr_handler(void) {
-  puts("ISR Handler Called!\n");
-  return;
-}
+// void isr_handler(void) {
+//   puts("ISR Handler Called!\n");
+//   return;
+// }
 
 void kmain(void *multiboot_info) {
 
@@ -41,8 +41,14 @@ void kmain(void *multiboot_info) {
   fs_mount();
 
   sti();
+  // __asm__ volatile("xor %%ecx, %%ecx\n\t"   
+  //                  "div %%ecx"              
+  //                  ::: "eax", "ecx", "edx");
 
-  __asm__ volatile("int $0x80" ::"a"(5) : "memory");
+  // __asm__ volatile("int $0x80" ::"a"(5) : "memory");
+
+  // *(volatile uint64_t *)0xdeadbeef000 = 1;
+
   // fs_test();
 
   // puts("meow\n");
